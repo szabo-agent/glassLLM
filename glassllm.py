@@ -3,7 +3,7 @@
 GlassLLM — A single pane of glass for local LLM management via Ollama.
 
 Requirements:
-    pip install PyQt6 pyqtgraph ollama psutil pynvml
+    pip install PyQt6 pyqtgraph numpy ollama psutil pynvml
 
 Usage:
     python3 glassllm.py
