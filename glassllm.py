@@ -24,7 +24,7 @@ from typing import Optional
 
 from PyQt6.QtCore import (
     Qt, QThread, pyqtSignal, QPropertyAnimation, QEasingCurve,
-    QTimer, QSize, QPoint, QSettings, QAbstractAnimation,
+    QTimer, QSize, QPoint, QSettings, QAbstractAnimation, QEvent,
 )
 from PyQt6.QtGui import (
     QIcon, QPainter, QColor, QAction, QFont, QKeySequence,
@@ -45,7 +45,6 @@ import ollama
 import psutil
 
 import pyqtgraph as pg
-import numpy as np
 
 # === GPU Detection ===
 # Try NVIDIA first (pynvml), then fall back to AMD (sysfs)
@@ -1144,7 +1143,7 @@ class ChatInput(QFrame):
         layout.addWidget(self._send_btn)
 
     def eventFilter(self, obj, event):
-        if obj == self._text_edit and event.type() == event.Type.KeyPress:
+        if obj == self._text_edit and event.type() == QEvent.Type.KeyPress:
             if event.key() == Qt.Key.Key_Return and not (event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
                 self._on_send()
                 return True

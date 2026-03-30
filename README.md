@@ -44,11 +44,11 @@ Built for KDE Plasma with Breeze Dark theming, but runs on any Linux desktop.
 ## Install
 
 ```bash
-git clone https://github.com/youruser/glassLLM.git
+git clone https://github.com/szabo-agent/glassLLM.git
 cd glassLLM
 python3 -m venv .venv
 source .venv/bin/activate
-pip install PyQt6 pyqtgraph ollama psutil pynvml
+pip install PyQt6 pyqtgraph numpy ollama psutil pynvml
 ```
 
 ## Run
